@@ -2,40 +2,36 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Checklists Pool Concept</title>
 <meta name="theme-color" content="#03A1BE">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Checklists PC">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  html,body{margin:0;padding:0;height:100%;background:#03A1BE;overflow:hidden}
-  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f4f6f8}
-  #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;font-family:Arial,sans-serif;background:#03A1BE;transition:opacity .4s}
-  #splash img{width:96px;height:96px;border-radius:22px}
-  #splash a{color:#fff;font-size:14px}
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:#555962;text-align:center;padding:24px}
+  img{width:120px;height:120px}
+  h1{margin:0;font-size:1.3rem}
+  p{margin:0;max-width:320px;line-height:1.5;color:#6A6F78}
+  a.btn{background:#03A1BE;color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:12px}
 </style>
 </head>
 <body>
-<!-- ⬇️⬇️  PEGA AQUÍ LA URL DE TU WEB APP DE APPS SCRIPT (la que termina en /exec)  ⬇️⬇️ -->
-<iframe id="app" src="https://script.google.com/a/macros/poolconcept.es/s/AKfycbzAQDJx3dx-2nUaYKPyil_klODAnStua6tRFNlCdKdRPsrNHwOufUThRlO2sPiUbLuu/exec" allow="camera; clipboard-write" ></iframe>
-
-<div id="splash">
-  <img src="icon-192.png" alt="">
-  <div style="font-weight:bold;font-size:18px">POOLCONCEPT · Checklists</div>
-  <div style="font-size:14px;opacity:.9">Cargando…</div>
-  <a id="abrir" href="#" style="display:none">¿No carga? Ábrela aquí</a>
-</div>
-
+  <img src="icon-512.png" alt="">
+  <h1>Checklists Pool Concept</h1>
+  <p id="msg">Para instalarla, abre el menú ⋮ de Chrome y pulsa «Instalar aplicación».</p>
+  <a class="btn" id="go" href="#">Abrir Checklists</a>
 <script>
-  var app = document.getElementById('app'), splash = document.getElementById('splash');
-  document.getElementById('abrir').href = app.src;
-  app.addEventListener('load', function () { splash.style.opacity = 0; setTimeout(function () { splash.remove(); }, 400); });
-  setTimeout(function () { var a = document.getElementById('abrir'); if (a) a.style.display = 'block'; }, 8000);
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  var URL_APP = 'https://script.google.com/a/macros/poolconcept.es/s/AKfycbzAQDJx3dx-2nUaYKPyil_klODAnStua6tRFNlCdKdRPsrNHwOufUThRlO2sPiUbLuu/exec';
+
+  document.getElementById('go').href = URL_APP;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  var instalada = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (instalada) {
+    document.getElementById('msg').textContent = 'Abriendo…';
+    location.replace(URL_APP);
+  }
 </script>
 </body>
 </html>
